@@ -7,7 +7,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 
 switch($method) {
     case 'GET':
-        // 1. GET by ID (jurusan.php?id=<id>)
+
         if(isset($_GET['id'])) {
             $id = $_GET['id'];
             $q = "SELECT id, kode_jurusan, nama_jurusan, fakultas FROM jurusan WHERE id = ?";
@@ -26,7 +26,6 @@ switch($method) {
             sendResponse(true, "berhasil", $data, 200);
         }
 
-        // 2. GET by Search (jurusan.php?search=<keyword>)
         if(isset($_GET['search'])) {
             $search = "%" . $_GET['search'] . "%";
             $q = "SELECT id, kode_jurusan, nama_jurusan, fakultas FROM jurusan 
@@ -49,7 +48,6 @@ switch($method) {
             sendResponse(true, "berhasil", $data, 200);
         }
 
-        // 3. GET All (jurusan.php)
         $q = "SELECT id, kode_jurusan, nama_jurusan, fakultas FROM jurusan ORDER BY id DESC";     
         $r = mysqli_query($koneksi, $q);
         if(!$r) {
